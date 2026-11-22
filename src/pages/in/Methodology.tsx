@@ -49,16 +49,15 @@ const Methodology = () => (
     <p className={prose}>
       Measured hourly demand is scarce across Africa. REPSA reconstructs hourly
       profiles for 54 countries by combining yearly totals with reference shapes
-      from countries where high resolution data exists. Three anchor profiles
-      drive the transfer: South Africa (2024), Nigeria (2016), and Algeria
-      (2019). Each country is assigned using electricity access, demand per
-      capita, income, urbanization, and (where available) industry versus
-      household electricity shares, with a small geographic weight. Cooling
-      and heating degree days are used only for high-access or high-consumption
-      systems, where thermal comfort can actually draw power. Low-access
-      countries are not treated as climate-driven. The Nigeria 2016 shape is
-      suppressed demand: countries with high access or high per capita
-      consumption cannot inherit it.
+      from countries where high-resolution data exist. Three anchor profiles
+      drive the transfer: South Africa (2024 Eskom residual demand), Nigeria
+      (2016 Mendeley unsuppressed national reconstruction), and Algeria (2019
+      Sonelgaz consumption). Each country is assigned using feature-space
+      similarity on electricity access, demand per capita, income,
+      urbanization, industry versus household electricity shares, and
+      continuously climate-weighted CDD/HDD. Geography is not used in the
+      default assignment score. The assigned shape is then adapted with
+      calendar, socioeconomic, and weather modulators before annual scaling.
     </p>
     <p className={prose}>
       The assigned shape is scaled so that hourly values integrate to the

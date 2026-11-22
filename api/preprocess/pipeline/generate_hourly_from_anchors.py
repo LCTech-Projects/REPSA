@@ -1,23 +1,23 @@
-"""Generate hourly electricity demand CSVs via multi-criteria anchor transfer.
+"""Generate hourly electricity demand CSVs — REPSA V1 assign–adapt reconstruction.
 
-Anchor reference years (one full calendar year each):
-  - South Africa: 2024 (Eskom)
-  - Nigeria: 2016 (suppressed demand; eligibility-gated)
-  - Algeria: 2019 (Sonelgaz hourly consumption)
-
-Default assignment is feature-space nearest neighbour (CDD/HDD, socio,
-sector shares) with a small geographic weight. Use --method haversine for
-the legacy centroid rule.
+1. Anchor assignment: multi-criteria nearest-anchor match with continuous
+   climate weight.
+2. Profile adaptation: country-adaptive reshape of the assigned anchor shares
+   (calendar, socioeconomic contrast, ERA5 weather response scaled by climate
+   weight, intensity from feature-space distance), then renormalize and scale
+   to annual demand so sum_t E_{c,y,t} = E_{c,y}^{ann}.
 
 Run from repo root:
   python api/preprocess/pipeline/generate_hourly_from_anchors.py
   python api/preprocess/pipeline/generate_hourly_from_anchors.py --dry-run
-  python api/preprocess/pipeline/generate_hourly_from_anchors.py --method haversine
+  python api/preprocess/pipeline/generate_hourly_from_anchors.py --only Kenya
+  python api/preprocess/pipeline/generate_hourly_from_anchors.py --no-adapt  # assignment + scale only
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import shutil
 import sys
 from pathlib import Path
@@ -31,6 +31,11 @@ sys.path.insert(0, str(API_ROOT))
 
 from preprocess.pipeline.assign_anchors import assign_anchors, write_assignments  # noqa: E402
 from preprocess.pipeline.country_centroids import ANCHOR_COUNTRIES, ANCHOR_REFERENCE_YEARS  # noqa: E402
+from preprocess.pipeline.hourly_profile_adjust import (  # noqa: E402
+    adjust_hourly_shares,
+    estimate_weather_gammas_from_anchor,
+    load_era5_temperature,
+)
 from preprocess.pipeline.normalize_anchor_timeseries import (  # noqa: E402
     DEMAND_COL,
     load_algeria_timeseries,
@@ -41,8 +46,10 @@ from preprocess.pipeline.normalize_anchor_timeseries import (  # noqa: E402
 
 YEARLY_CSV = API_ROOT / "data" / "historical" / "yearly_historical_data.csv"
 HOURLY_DIR = API_ROOT / "data" / "historical" / "hourly"
+FEATURES_CSV = PREPROCESS_ROOT / "data" / "normalized" / "matching_features.csv"
 PER_CAPITA_COL = "electricity_demand_per_capita (kWh/person)"
 PER_CAPITA_WITH_ACCESS_COL = "electricity_demand_per_capita_with_access (kWh/person)"
+METHOD_TAG = "repsa_v1_assign_adapt"
 
 
 def _country_csv_name(country: str) -> str:
@@ -102,12 +109,7 @@ def _lookup_weight(weights: pd.Series, month: int, day: int, hour: int) -> float
     return float(global_hour.loc[hour])
 
 
-def _build_year_hourly(
-    country: str,
-    year: int,
-    annual_demand_mwh: float,
-    weights: pd.Series,
-) -> pd.DataFrame:
+def _baseline_shares_for_year(year: int, weights: pd.Series) -> tuple[pd.DatetimeIndex, np.ndarray]:
     hours = pd.date_range(f"{year}-01-01 00:00:00", f"{year}-12-31 23:00:00", freq="h")
     raw = np.array(
         [_lookup_weight(weights, ts.month, ts.day, ts.hour) for ts in hours],
@@ -115,14 +117,34 @@ def _build_year_hourly(
     )
     total = raw.sum()
     if total <= 0:
-        raise ValueError(f"Zero weight sum for {country} {year}")
-    shares = raw / total
-    demand = shares * annual_demand_mwh
-    return pd.DataFrame({"datetime": hours, DEMAND_COL: demand})
+        raise ValueError(f"Zero weight sum for year {year}")
+    return hours, raw / total
+
+
+def _calibrate_gammas(anchor_hourly: dict[str, pd.DataFrame]) -> dict[str, tuple[float, float]]:
+    """Estimate CDD/HDD response from reference anchors (floored OLS)."""
+    out: dict[str, tuple[float, float]] = {}
+    for anchor in ANCHOR_COUNTRIES:
+        ref_year = ANCHOR_REFERENCE_YEARS[anchor]
+        try:
+            dem = anchor_hourly[anchor]
+            dem = dem[dem["datetime"].dt.year == ref_year].copy()
+            wx = load_era5_temperature(anchor, ref_year)
+            merged = dem.merge(wx, on="datetime", how="inner")
+            g_cdd, g_hdd = estimate_weather_gammas_from_anchor(
+                merged[DEMAND_COL], merged["temp_c"]
+            )
+            # Floor so adaptation weather contrast remains material when OLS is weak.
+            out[anchor] = (max(g_cdd, 0.020), max(g_hdd, 0.012))
+        except Exception:  # noqa: BLE001
+            out[anchor] = (0.035, 0.025)
+    return out
 
 
 def _parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Generate hourly CSVs from anchor shape transfer.")
+    parser = argparse.ArgumentParser(
+        description="REPSA V1 assign–adapt hourly demand generation."
+    )
     parser.add_argument("--yearly", type=Path, default=YEARLY_CSV)
     parser.add_argument("--output-dir", type=Path, default=HOURLY_DIR)
     parser.add_argument("--min-year", type=int, default=2016)
@@ -137,9 +159,21 @@ def _parse_args() -> argparse.Namespace:
         help="Anchor assignment rule (default: full multi-criteria).",
     )
     parser.add_argument(
+        "--no-adapt",
+        "--no-adjust",
+        dest="no_adapt",
+        action="store_true",
+        help="Disable profile adaptation (assignment + annual scaling only).",
+    )
+    parser.add_argument(
         "--assignments-out",
         type=Path,
         default=PREPROCESS_ROOT / "charts" / "validation" / "anchor_country_assignments.csv",
+    )
+    parser.add_argument(
+        "--diagnostics-out",
+        type=Path,
+        default=PREPROCESS_ROOT / "charts" / "validation" / "hourly_v1_generation_diagnostics.csv",
     )
     return parser.parse_args()
 
@@ -149,6 +183,9 @@ def main() -> int:
     normalize_all()
 
     yearly = pd.read_csv(args.yearly)
+    features = pd.read_csv(FEATURES_CSV)
+    features_idx = features.set_index("country")
+
     required = {
         "country",
         "year",
@@ -177,6 +214,8 @@ def main() -> int:
         anchor: _shape_lookup_table(anchor_hourly[anchor], ANCHOR_REFERENCE_YEARS[anchor])
         for anchor in ANCHOR_COUNTRIES
     }
+    gammas = _calibrate_gammas(anchor_hourly)
+    print("Weather gammas (CDD, HDD) by anchor:", {k: (round(v[0], 4), round(v[1], 4)) for k, v in gammas.items()})
 
     if args.dry_run:
         assignments_df = assign_anchors(method=args.method)
@@ -190,19 +229,77 @@ def main() -> int:
     missing_countries = set(countries) - set(assignments_df["country"])
     if missing_countries:
         raise KeyError(f"No assignments for: {sorted(missing_countries)}")
-    anchor_by_country = assignments_df.set_index("country")["assigned_anchor"].to_dict()
+    assign_idx = assignments_df.set_index("country")
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
+    diag_rows: list[dict] = []
     ok = 0
     for country in countries:
-        anchor = anchor_by_country[country]
+        row_a = assign_idx.loc[country]
+        anchor = str(row_a["assigned_anchor"])
+        feat_dist = float(row_a["feat_dist_to_assigned"]) if pd.notna(row_a.get("feat_dist_to_assigned")) else 0.0
         weights = shape_tables[anchor]
+        gamma_cdd, gamma_hdd = gammas[anchor]
+
+        feat = features_idx.loc[country] if country in features_idx.index else None
+        access = float(feat["access_electricity_pct"]) if feat is not None else 50.0
+        demand_pc = float(feat["demand_pc_kwh"]) if feat is not None else 300.0
+        gdp = float(feat["gdp_pc_ppp_const"]) if feat is not None and pd.notna(feat.get("gdp_pc_ppp_const")) else None
+        anchor_feat = features_idx.loc[anchor]
+        anchor_access = float(anchor_feat["access_electricity_pct"])
+        anchor_demand_pc = float(anchor_feat["demand_pc_kwh"])
+
         country_years = yearly[yearly["country"] == country].sort_values("year")
         parts = []
         for _, row in country_years.iterrows():
             year = int(row["year"])
             annual_mwh = float(row["electricity_demand (TWh)"]) * 1_000_000.0
-            parts.append(_build_year_hourly(country, year, annual_mwh, weights))
+            timestamps, baseline = _baseline_shares_for_year(year, weights)
+
+            if args.no_adapt or country == anchor:
+                shares = baseline
+                diagnostics = {
+                    "reshape_intensity": 0.0,
+                    "climate_weight": float(row_a.get("climate_weight", 0.0)),
+                    "feature_distance": 0.0 if country == anchor else feat_dist,
+                    "gamma_cdd": gamma_cdd,
+                    "gamma_hdd": gamma_hdd,
+                    "weather_data_ok": 1.0,
+                    "mod_mean": 1.0,
+                    "mod_std": 0.0,
+                }
+            else:
+                shares, diagnostics = adjust_hourly_shares(
+                    baseline,
+                    timestamps,
+                    country=country,
+                    anchor=anchor,
+                    feature_distance=feat_dist,
+                    access_pct=access,
+                    demand_pc_kwh=demand_pc,
+                    gdp_pc_ppp=gdp,
+                    anchor_access_pct=anchor_access,
+                    anchor_demand_pc_kwh=anchor_demand_pc,
+                    gamma_cdd=gamma_cdd,
+                    gamma_hdd=gamma_hdd,
+                    year=year,
+                )
+
+            demand = shares * annual_mwh
+            # Conservation check
+            cons_err = abs(demand.sum() - annual_mwh) / max(annual_mwh, 1e-9)
+            parts.append(pd.DataFrame({"datetime": timestamps, DEMAND_COL: demand}))
+            diag_rows.append(
+                {
+                    "country": country,
+                    "year": year,
+                    "assigned_anchor": anchor,
+                    "method": METHOD_TAG if not args.no_adapt else "assignment_only",
+                    "annual_mwh": annual_mwh,
+                    "conservation_rel_err": cons_err,
+                    **diagnostics,
+                }
+            )
 
         out = pd.concat(parts, ignore_index=True)
         pop_map = country_years.set_index("year")["population"].astype(float)
@@ -246,6 +343,23 @@ def main() -> int:
         out.to_csv(out_path, index=False)
         print(f"[OK]  {country} -> {anchor} ({ANCHOR_REFERENCE_YEARS[anchor]}): {len(out)} rows")
         ok += 1
+
+    diag = pd.DataFrame(diag_rows)
+    if not args.dry_run:
+        args.diagnostics_out.parent.mkdir(parents=True, exist_ok=True)
+        diag.to_csv(args.diagnostics_out, index=False)
+        meta = {
+            "method": METHOD_TAG if not args.no_adapt else "assignment_only",
+            "profile_adaptation_enabled": not args.no_adapt,
+            "assignment_method": args.method,
+            "countries": ok,
+            "mean_conservation_rel_err": float(diag["conservation_rel_err"].mean()) if len(diag) else None,
+            "gammas": {k: {"cdd": v[0], "hdd": v[1]} for k, v in gammas.items()},
+        }
+        meta_path = args.diagnostics_out.with_suffix(".json")
+        meta_path.write_text(json.dumps(meta, indent=2), encoding="utf-8")
+        print(f"Diagnostics: {args.diagnostics_out}")
+        print(f"Meta: {meta_path}")
 
     print(f"Done. Generated {ok}/{len(countries)} countries.")
     if not args.dry_run:

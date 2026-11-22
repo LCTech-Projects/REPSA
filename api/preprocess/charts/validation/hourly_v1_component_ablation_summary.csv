@@ -1,0 +1,5 @@
+configuration,same_anchor_median_pairwise_corr,median_corr_vs_unadapted,n_pairwise_comparisons,n_non_anchor
+none,1.0,1.0,877,51
+cal,0.9001233689771272,0.9650954165045718,877,51
+wx,0.9646769950758436,0.9765395429594739,877,51
+full,0.866011448555131,0.9355989952731395,877,51

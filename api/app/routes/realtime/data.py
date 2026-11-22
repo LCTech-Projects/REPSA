@@ -8,22 +8,16 @@ aggregator = RealtimeAggregator()
 @realtime_bp.route('/realtime-data', methods=['GET'])
 def get_realtime_data():
     """
-    Get realtime energy data estimates for a country using statistical aggregation.
-    
-    This endpoint analyzes historical trends from authoritative sources
-    and projects current estimates using statistical methods.
-    
-    Authoritative Sources:
-    - World Bank Open Data: Population, electricity access, energy poverty metrics
-    - Our World in Data (OWID): Historical energy and electricity statistics
-    - Electricity Maps: Grid data and electricity generation information
-    - ESKOM (South Africa): Hourly electricity demand data for ML model training
-    
+    Current-year statistical estimates for a country from the harmonized yearly panel.
+
+    Uses the shared projection helpers (log-linear / logistic / bounded linear)
+    on World Bank and OWID historical series. Not live grid telemetry.
+
     Query parameters:
     - country (required): Country name
-    
+
     Returns:
-    - JSON response with projected current values, live counters, and methodology
+    - JSON with projected values, live counters, confidence margins, and methodology
     """
     try:
         country = request.args.get('country')

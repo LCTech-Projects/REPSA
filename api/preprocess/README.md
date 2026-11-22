@@ -1,6 +1,8 @@
 # Preprocess
 
-Offline dataset maintenance for REPSA: yearly panel construction, hourly demand reconstruction, scenario-model training, and paper figures. Not used by the Flask API at runtime.
+Offline dataset maintenance for REPSA: yearly panel construction, hourly demand reconstruction (REPSA V1 assign–adapt method), scenario-model training, and paper figures. Not used by the Flask API at runtime.
+
+**Hourly reconstruction (current):** (1) **Anchor assignment** — multi-criteria nearest-anchor match with continuous climate weighting; (2) **Profile adaptation** — country-adaptive reshape (calendar, socioeconomic contrast, ERA5 weather response scaled by climate weight, intensity from feature-space distance); then renormalize and scale to annual demand. Use `--no-adapt` on `generate_hourly_from_anchors.py` for assignment and annual scaling without temporal adaptation.
 
 ## Layout
 
@@ -36,8 +38,10 @@ python api/preprocess/pipeline/normalize_anchor_timeseries.py
 python api/preprocess/pipeline/build_yearly_historical_from_raw.py --refresh-owid --in-place
 python api/preprocess/pipeline/extend_yearly_panel_to_prior_year.py --in-place --regenerate-hourly
 python api/preprocess/pipeline/trim_yearly_historical.py --min-year 2016 --in-place
+python api/preprocess/pipeline/download_era5_open_meteo_centroids.py
 python api/preprocess/pipeline/assign_anchors.py
 python api/preprocess/pipeline/generate_hourly_from_anchors.py
+python api/preprocess/figures/validate_repsa_v1_hourly.py
 ```
 
 Use `--skip-refresh` on `extend_yearly_panel_to_prior_year.py` when working fully offline from the deposited `data/raw/` files.
@@ -54,7 +58,7 @@ Use `--skip-refresh` on `extend_yearly_panel_to_prior_year.py` when working full
 | Anchor | Year | Notes |
 |--------|------|--------|
 | South Africa | 2024 | Eskom system demand |
-| Nigeria | 2016 | Access-constrained (suppressed) national demand |
+| Nigeria | 2016 | Mendeley unsuppressed (outage-adjusted) national demand |
 | Algeria | 2019 | Sonelgaz hourly consumption |
 
 Measured sources live under `data/` (`south_africa_timeseries.csv`, `nigeria_timeseries.xlsx`, `raw/algeria/BDD_E.xlsx`). Normalization writes `data/normalized/*_hourly_truth.csv`.

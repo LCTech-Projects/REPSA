@@ -1,0 +1,127 @@
+{
+  "summary": [
+    {
+      "scope": "held_out_full_adapt",
+      "n_pairs": 6,
+      "median_hourly_r": 0.3813350976609291,
+      "median_diurnal_r": 0.5906563191535212,
+      "median_monthly_r": 0.6723402630511285,
+      "median_peak_mape_pct": 17.46975644679913,
+      "median_load_factor_abs_diff": 0.09509793539857439,
+      "min_hourly_r": -0.2629663570228201,
+      "max_hourly_r": 0.5892240302292907
+    },
+    {
+      "scope": "self_full_adapt",
+      "n_pairs": 3,
+      "median_hourly_r": 1.0,
+      "median_diurnal_r": 1.0,
+      "median_monthly_r": 0.9999999999999999,
+      "median_peak_mape_pct": 1.1353182775017127e-14,
+      "median_load_factor_abs_diff": 0.0,
+      "min_hourly_r": 1.0,
+      "max_hourly_r": 1.0
+    },
+    {
+      "scope": "held_out_no_adapt",
+      "n_pairs": 6,
+      "median_hourly_r": 0.2981756996758721,
+      "median_diurnal_r": 0.5465921600325434,
+      "median_monthly_r": -0.04406892903150722,
+      "median_peak_mape_pct": 21.690612084815406,
+      "median_load_factor_abs_diff": 0.13742434499338724,
+      "min_hourly_r": 0.06522299286940725,
+      "max_hourly_r": 0.4765531211487756
+    }
+  ],
+  "held_out_full_adapt_pairs": [
+    {
+      "truth_country": "South Africa",
+      "donor_anchor": "Nigeria",
+      "feature_distance": 1.2381959178245758,
+      "reshape_intensity": 0.710093237936974,
+      "gamma_cdd": 0.02,
+      "gamma_hdd": 0.030153914279149836,
+      "gamma_source": "ols_on_nigeria_excl_south_africa",
+      "hourly_pearson_r": 0.5892240302292907,
+      "diurnal_pearson_r": 0.9000550883354793,
+      "monthly_pearson_r": 0.7126507243990209,
+      "peak_mape_pct": 47.158259564566166,
+      "load_factor_abs_diff": 0.2291186459203034
+    },
+    {
+      "truth_country": "South Africa",
+      "donor_anchor": "Algeria",
+      "feature_distance": 0.567824653761563,
+      "reshape_intensity": 0.4332430086235616,
+      "gamma_cdd": 0.02,
+      "gamma_hdd": 0.012,
+      "gamma_source": "ols_on_algeria_excl_south_africa",
+      "hourly_pearson_r": 0.2588751796915516,
+      "diurnal_pearson_r": 0.5555671613070694,
+      "monthly_pearson_r": 0.6320298017032361,
+      "peak_mape_pct": 19.770112795314162,
+      "load_factor_abs_diff": 0.118017931043922
+    },
+    {
+      "truth_country": "Nigeria",
+      "donor_anchor": "South Africa",
+      "feature_distance": 0.9318833703183295,
+      "reshape_intensity": 0.6061886810570651,
+      "gamma_cdd": 0.02,
+      "gamma_hdd": 0.012,
+      "gamma_source": "ols_on_south_africa_excl_nigeria",
+      "hourly_pearson_r": -0.05352577484064785,
+      "diurnal_pearson_r": -0.05527408249921465,
+      "monthly_pearson_r": 0.044709593992133506,
+      "peak_mape_pct": 5.747103713157374,
+      "load_factor_abs_diff": 0.04179928882967365
+    },
+    {
+      "truth_country": "Nigeria",
+      "donor_anchor": "Algeria",
+      "feature_distance": 0.9667281647554008,
+      "reshape_intensity": 0.6196746334130965,
+      "gamma_cdd": 0.02,
+      "gamma_hdd": 0.012,
+      "gamma_source": "ols_on_algeria_excl_nigeria",
+      "hourly_pearson_r": -0.2629663570228201,
+      "diurnal_pearson_r": -0.5484915285078465,
+      "monthly_pearson_r": 0.01122662764425675,
+      "peak_mape_pct": 28.486312384759714,
+      "load_factor_abs_diff": 0.1519826211902866
+    },
+    {
+      "truth_country": "Algeria",
+      "donor_anchor": "South Africa",
+      "feature_distance": 0.5720147420893986,
+      "reshape_intensity": 0.4356128021884964,
+      "gamma_cdd": 0.02,
+      "gamma_hdd": 0.012,
+      "gamma_source": "ols_on_south_africa_excl_algeria",
+      "hourly_pearson_r": 0.5816658815871723,
+      "diurnal_pearson_r": 0.6265693542595986,
+      "monthly_pearson_r": 0.8466999144900313,
+      "peak_mape_pct": 2.3649814719091977,
+      "load_factor_abs_diff": 0.01327380121785715
+    },
+    {
+      "truth_country": "Algeria",
+      "donor_anchor": "Nigeria",
+      "feature_distance": 1.1986722268232994,
+      "reshape_intensity": 0.6984056048747684,
+      "gamma_cdd": 0.02,
+      "gamma_hdd": 0.030153914279149836,
+      "gamma_source": "ols_on_nigeria_excl_algeria",
+      "hourly_pearson_r": 0.5037950156303066,
+      "diurnal_pearson_r": 0.625745476999973,
+      "monthly_pearson_r": 0.8868289497028388,
+      "peak_mape_pct": 15.169400098284097,
+      "load_factor_abs_diff": 0.07217793975322678
+    }
+  ],
+  "protocol": {
+    "weather_gammas": "donor-side; fold excludes held-out target from coefficient estimation",
+    "nigeria_anchor": "Mendeley National Unsuppressed Demand (2016)"
+  }
+}

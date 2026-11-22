@@ -1314,61 +1314,11 @@ export const Visualization = () => {
                   );
                 }
 
-                // Fallback to old format for backward compatibility
                 return (
                   <div className="bg-white-1 border border-grey-1 rounded-lg p-6 text-left">
-                    <div className="mb-4">
-                      <h3 className="text-[1rem] font-inter font-semibold text-black-1 mb-2">
-                        {data.country || selectedCountry} - Realtime Data
-                      </h3>
-                      <p className="text-[0.875rem] font-inter text-grey-2">
-                        Last updated:{" "}
-                        {formatTimestamp24(data.timestamp)}
-                      </p>
-                    </div>
-                    <div className="space-y-4">
-                      {data.sources && Object.keys(data.sources).length > 0 ? (
-                        Object.entries(data.sources).map(
-                          ([source, sourceData]: [string, any]) => (
-                            <div
-                              key={source}
-                              className="border-t border-grey-1 pt-4"
-                            >
-                              <h4 className="text-[0.875rem] font-inter font-semibold text-black-1 mb-2 capitalize">
-                                {source.replace("_", " ")}
-                              </h4>
-                              {sourceData?.error ? (
-                                <p className="text-[0.75rem] font-inter text-red-500">
-                                  Error: {sourceData.error}
-                                </p>
-                              ) : (
-                                <div className="space-y-2">
-                                  {sourceData?.data && (
-                                    <pre className="text-[0.75rem] font-inter text-grey-2 bg-grey-1 p-3 rounded overflow-auto">
-                                      {JSON.stringify(sourceData.data, null, 2)}
-                                    </pre>
-                                  )}
-                                  {sourceData?.note && (
-                                    <p className="text-[0.75rem] font-inter text-grey-2 italic">
-                                      {sourceData.note}
-                                    </p>
-                                  )}
-                                  {!sourceData?.data && !sourceData?.note && (
-                                    <pre className="text-[0.75rem] font-inter text-grey-2 bg-grey-1 p-3 rounded overflow-auto">
-                                      {JSON.stringify(sourceData, null, 2)}
-                                    </pre>
-                                  )}
-                                </div>
-                              )}
-                            </div>
-                          ),
-                        )
-                      ) : (
-                        <p className="text-[0.875rem] font-inter text-grey-2">
-                          No data available.
-                        </p>
-                      )}
-                    </div>
+                    <p className="text-[0.875rem] font-inter text-grey-2">
+                      No realtime estimates available for this country.
+                    </p>
                   </div>
                 );
               })()

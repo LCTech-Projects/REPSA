@@ -1,4 +1,4 @@
-"""Unit tests for shared projection helpers (Reviewer 4 / R1-6)."""
+"""Unit tests for shared projection helpers."""
 
 from __future__ import annotations
 

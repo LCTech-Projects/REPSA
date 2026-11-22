@@ -1,6 +1,5 @@
 """Shared statistical projection helpers for nowcasting and panel extension.
 
-Methods mirror RealtimeAggregator:
 - absolute metrics: log-linear growth + dampened exponential projection
 - access (%): logistic (logit-linear)
 - other percentages: linear, clamped to bounds

@@ -1,0 +1,21 @@
+{
+  "method": "repsa_v1_assign_adapt",
+  "profile_adaptation_enabled": true,
+  "assignment_method": "full",
+  "countries": 54,
+  "mean_conservation_rel_err": 4.607643635575966e-17,
+  "gammas": {
+    "South Africa": {
+      "cdd": 0.02,
+      "hdd": 0.012
+    },
+    "Nigeria": {
+      "cdd": 0.02,
+      "hdd": 0.030153914279149836
+    },
+    "Algeria": {
+      "cdd": 0.02,
+      "hdd": 0.012
+    }
+  }
+}

@@ -5,7 +5,7 @@ Run from repo root:
 
 Raw inputs (api/preprocess/data/):
   - south_africa_timeseries.csv          (Eskom)
-  - nigeria_timeseries.xlsx              (Mendeley suppressed demand)
+  - nigeria_timeseries.xlsx              (Mendeley unsuppressed national demand)
   - raw/algeria/BDD_E.xlsx              (Sonelgaz / Mendeley hourly consumption)
 
 Outputs (api/preprocess/data/normalized/):
@@ -90,7 +90,7 @@ def load_nigeria_timeseries(path: Path | None = None) -> pd.DataFrame:
 
     raw = pd.read_excel(path, sheet_name=NIGERIA_SHEET, header=NIGERIA_HEADER_ROW)
     datetime_col = "date time"
-    demand_col = "National Suppressed Demand"
+    demand_col = "National Unsuppressed Demand"
     missing = [c for c in (datetime_col, demand_col) if c not in raw.columns]
     if missing:
         raise ValueError(f"Missing columns in {path.name}: {missing}")
@@ -101,6 +101,8 @@ def load_nigeria_timeseries(path: Path | None = None) -> pd.DataFrame:
             DEMAND_COL: raw[demand_col],
         }
     )
+    # Mendeley deposit also includes National Suppressed Demand; REPSA V1 uses
+    # the unsuppressed (outage-adjusted) national reconstruction.
     # Mendeley export uses end-of-hour timestamps (e.g. 22:59:59); align to hour start.
     df["datetime"] = pd.to_datetime(df["datetime"], errors="coerce")
     df["datetime"] = df["datetime"].dt.ceil("h")

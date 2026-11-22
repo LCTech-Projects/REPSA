@@ -61,20 +61,20 @@ const references = [
     id: "nigeria",
     citation: (
       <>
-        O. Oluwole, &ldquo;Nigeria National Demand Timeseries [2016],&rdquo; vol.
-        1, 2022, doi:{" "}
+        O. Oluwole, &ldquo;Nigeria National Electricity Demand Timeseries
+        [2016],&rdquo; Mendeley Data, V2, 2023, doi:{" "}
         <a
-          href="https://doi.org/10.17632/PXVDM26RN7.1"
+          href="https://doi.org/10.17632/pxvdm26rn7.2"
           target="_blank"
           rel="noopener noreferrer"
           className="text-blue-1 hover:underline"
         >
-          10.17632/PXVDM26RN7.1
+          10.17632/pxvdm26rn7.2
         </a>
         .
       </>
     ),
-    use: "Reference hourly demand shape for Nigeria (2016 suppressed demand), assigned only to low-access, low-consumption countries under the multi-criteria matching rules.",
+    use: "Reference hourly demand shape for Nigeria (2016 National Unsuppressed Demand from the Mendeley deposit; outage-adjusted reconstruction, not TSO-metered load).",
   },
   {
     id: "algeria",

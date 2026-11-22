@@ -537,8 +537,7 @@ def _plot_parity(pred_df: pd.DataFrame, out_path: Path) -> None:
         ax.set_title(_label_target(t))
         ax.set_xlabel("Actual")
         ax.set_ylabel("Predicted")
-        ax.tick_params(axis='both', labelsize=12)  # reduced by 20%
-        # ax.grid(True)  # gridlines removed
+        ax.tick_params(axis="both", labelsize=12)
         fig.tight_layout()
         fig.savefig(out_path, dpi=300, bbox_inches="tight")
         plt.close(fig)
@@ -563,8 +562,7 @@ def _plot_residual_distributions(pred_df: pd.DataFrame, out_path: Path) -> None:
         ax.set_title(_label_target(t))
         ax.set_xlabel("Residual (Actual - Predicted)")
         ax.set_ylabel("Count")
-        ax.tick_params(axis='both', labelsize=12)  # reduced by 20%
-        # ax.grid(True)  # gridlines removed
+        ax.tick_params(axis="both", labelsize=12)
         fig.tight_layout()
         fig.savefig(out_path, dpi=300, bbox_inches="tight")
         plt.close(fig)
@@ -595,11 +593,9 @@ def _plot_time_series(pred_df: pd.DataFrame, out_path: Path) -> None:
         ax.set_xlabel("Year")
         ax.set_ylabel("Mean value across countries")
         ax.legend()
-        ax.tick_params(axis='both', labelsize=12)
-        # Remove mid-year ticks and decimals
+        ax.tick_params(axis="both", labelsize=12)
         ax.set_xticks(x)
         ax.set_xticklabels([str(int(val)) for val in x])
-        # ax.grid(True)  # gridlines removed
         fig.tight_layout()
         fig.savefig(out_path, dpi=300, bbox_inches="tight")
         plt.close(fig)

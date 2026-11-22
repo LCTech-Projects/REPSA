@@ -29,7 +29,7 @@ from preprocess.figures.paper_style import (  # noqa: E402
     clear_grid,
 )
 
-# Manuscript Fig.6/7 canvas (data-descriptor docx image8–9): 1431×526 @ 220 dpi.
+# Figure canvas: 1431×526 @ 220 dpi.
 MS_FIGSIZE_IN = (6.50, 2.39)
 MS_DPI = 220
 TITLE_FS = 7.5
@@ -64,7 +64,7 @@ ANCHORS = (
         "country": "Nigeria",
         "truth_path": NIGERIA_HOURLY_TRUTH,
         "recon_file": "Nigeria.csv",
-        "reference": "Mendeley suppressed national demand",
+        "reference": "Mendeley unsuppressed national demand",
         "anchor_reference_year": 2016,
     },
     {

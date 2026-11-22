@@ -12,7 +12,6 @@ import matplotlib.pyplot as plt
 LINE_BLUE = "#1f77b4"
 LINE_ORANGE = "#ff7f0e"
 CONN_GREY = "0.75"
-# Previous map legend default was 9 pt; user asked for 1.3× that size.
 LEGEND_FONTSIZE_PT = round(9 * 1.3, 1)  # 11.7 pt
 
 

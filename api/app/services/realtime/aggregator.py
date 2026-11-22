@@ -408,7 +408,3 @@ class RealtimeAggregator:
                 "note": "These are estimates derived from annual historical data and should not be interpreted as measured real-time telemetry.",
             },
         }
-
-    def get_realtime_data(self, country: str) -> Dict[str, Any]:
-        """Compatibility alias."""
-        return self.get_realtime_estimates(country)

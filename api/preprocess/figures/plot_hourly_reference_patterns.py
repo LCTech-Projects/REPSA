@@ -36,7 +36,7 @@ from preprocess.pipeline.normalize_anchor_timeseries import (  # noqa: E402
 
 CHARTS_DIR = PREPROCESS_ROOT / "charts" / "paper"
 
-# Manuscript Fig.4 panel canvas (data-descriptor docx image4–6).
+# Figure panel canvas size.
 MS_FIGSIZE_IN = (6.50, 2.436)
 MS_DPI = 220
 LABEL_FS = 8.0

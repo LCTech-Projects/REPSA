@@ -1,0 +1,541 @@
+country,year,rel_err
+Algeria,2016,0.0
+Algeria,2017,0.0
+Algeria,2018,0.0
+Algeria,2019,0.0
+Algeria,2020,0.0
+Algeria,2021,0.0
+Algeria,2022,0.0
+Algeria,2023,0.0
+Algeria,2024,0.0
+Algeria,2025,1.533569044828408e-16
+Angola,2016,0.0
+Angola,2017,0.0
+Angola,2018,0.0
+Angola,2019,0.0
+Angola,2020,0.0
+Angola,2021,0.0
+Angola,2022,0.0
+Angola,2023,0.0
+Angola,2024,0.0
+Angola,2025,1.133744174345879e-16
+Benin,2016,0.0
+Benin,2017,1.6281863192578295e-16
+Benin,2018,0.0
+Benin,2019,0.0
+Benin,2020,0.0
+Benin,2021,1.2792892508454376e-16
+Benin,2022,1.2792892508454376e-16
+Benin,2023,0.0
+Benin,2024,0.0
+Benin,2025,0.0
+Botswana,2016,2.1360609509529324e-16
+Botswana,2017,0.0
+Botswana,2018,0.0
+Botswana,2019,0.0
+Botswana,2020,0.0
+Botswana,2021,1.1220753911029861e-16
+Botswana,2022,0.0
+Botswana,2023,0.0
+Botswana,2024,0.0
+Botswana,2025,1.9600541562781324e-16
+Burkina Faso,2016,0.0
+Burkina Faso,2017,1.3154273652760995e-16
+Burkina Faso,2018,0.0
+Burkina Faso,2019,0.0
+Burkina Faso,2020,0.0
+Burkina Faso,2021,0.0
+Burkina Faso,2022,0.0
+Burkina Faso,2023,0.0
+Burkina Faso,2024,0.0
+Burkina Faso,2025,1.3417325611860407e-16
+Burundi,2016,0.0
+Burundi,2017,1.5731800246883082e-16
+Burundi,2018,2.5870071517096624e-16
+Burundi,2019,1.1879114472136205e-16
+Burundi,2020,0.0
+Burundi,2021,0.0
+Burundi,2022,2.375822894427241e-16
+Burundi,2023,0.0
+Burundi,2024,2.0423740671392073e-16
+Burundi,2025,1.9088456595652767e-16
+Cameroon,2016,0.0
+Cameroon,2017,1.1483632239401708e-16
+Cameroon,2018,0.0
+Cameroon,2019,0.0
+Cameroon,2020,0.0
+Cameroon,2021,0.0
+Cameroon,2022,1.142727085417765e-16
+Cameroon,2023,0.0
+Cameroon,2024,0.0
+Cameroon,2025,0.0
+Cape Verde,2016,0.0
+Cape Verde,2017,0.0
+Cape Verde,2018,0.0
+Cape Verde,2019,0.0
+Cape Verde,2020,0.0
+Cape Verde,2021,1.353666532871335e-16
+Cape Verde,2022,0.0
+Cape Verde,2023,1.164153218269348e-16
+Cape Verde,2024,1.1193780944897578e-16
+Cape Verde,2025,2.1904265022961988e-16
+Central African Republic,2016,0.0
+Central African Republic,2017,1.940255363782247e-16
+Central African Republic,2018,0.0
+Central African Republic,2019,1.940255363782247e-16
+Central African Republic,2020,1.940255363782247e-16
+Central African Republic,2021,0.0
+Central African Republic,2022,0.0
+Central African Republic,2023,2.078845032623836e-16
+Central African Republic,2024,2.1214479548673744e-16
+Central African Republic,2025,2.1649239623843257e-16
+Chad,2016,0.0
+Chad,2017,0.0
+Chad,2018,0.0
+Chad,2019,0.0
+Chad,2020,1.6630760260990688e-16
+Chad,2021,1.353666532871335e-16
+Chad,2022,0.0
+Chad,2023,0.0
+Chad,2024,3.1463600493766165e-16
+Chad,2025,1.5332816283732422e-16
+Comoros,2016,0.0
+Comoros,2017,0.0
+Comoros,2018,0.0
+Comoros,2019,0.0
+Comoros,2020,1.1193780944897578e-16
+Comoros,2021,0.0
+Comoros,2022,0.0
+Comoros,2023,0.0
+Comoros,2024,0.0
+Comoros,2025,0.0
+Congo,2016,1.5678831222482802e-16
+Congo,2017,0.0
+Congo,2018,1.5118872964536988e-16
+Congo,2019,0.0
+Congo,2020,1.1612500930367562e-16
+Congo,2021,1.1329958328655456e-16
+Congo,2022,1.8814597466979364e-16
+Congo,2023,0.0
+Congo,2024,0.0
+Congo,2025,0.0
+Cote d'Ivoire,2016,2.0650167951562717e-16
+Cote d'Ivoire,2017,0.0
+Cote d'Ivoire,2018,0.0
+Cote d'Ivoire,2019,0.0
+Cote d'Ivoire,2020,1.8369281550601154e-16
+Cote d'Ivoire,2021,1.7246714344731083e-16
+Cote d'Ivoire,2022,0.0
+Cote d'Ivoire,2023,0.0
+Cote d'Ivoire,2024,0.0
+Cote d'Ivoire,2025,0.0
+Democratic Republic of the Congo,2016,0.0
+Democratic Republic of the Congo,2017,1.8351183736265585e-16
+Democratic Republic of the Congo,2018,0.0
+Democratic Republic of the Congo,2019,0.0
+Democratic Republic of the Congo,2020,0.0
+Democratic Republic of the Congo,2021,1.194003300789075e-16
+Democratic Republic of the Congo,2022,2.2387561889795155e-16
+Democratic Republic of the Congo,2023,0.0
+Democratic Republic of the Congo,2024,0.0
+Democratic Republic of the Congo,2025,1.97848369689416e-16
+Djibouti,2016,2.1558392930913855e-16
+Djibouti,2017,0.0
+Djibouti,2018,0.0
+Djibouti,2019,0.0
+Djibouti,2020,0.0
+Djibouti,2021,0.0
+Djibouti,2022,0.0
+Djibouti,2023,1.6396524200976734e-16
+Djibouti,2024,0.0
+Djibouti,2025,1.3887532964431795e-16
+Egypt,2016,0.0
+Egypt,2017,0.0
+Egypt,2018,0.0
+Egypt,2019,1.491757052142122e-16
+Egypt,2020,0.0
+Egypt,2021,0.0
+Egypt,2022,1.3851881193444254e-16
+Egypt,2023,0.0
+Egypt,2024,0.0
+Egypt,2025,0.0
+Equatorial Guinea,2016,0.0
+Equatorial Guinea,2017,0.0
+Equatorial Guinea,2018,0.0
+Equatorial Guinea,2019,0.0
+Equatorial Guinea,2020,0.0
+Equatorial Guinea,2021,0.0
+Equatorial Guinea,2022,0.0
+Equatorial Guinea,2023,1.6281863192578295e-16
+Equatorial Guinea,2024,0.0
+Equatorial Guinea,2025,0.0
+Eritrea,2016,0.0
+Eritrea,2017,0.0
+Eritrea,2018,0.0
+Eritrea,2019,2.9103830456733706e-16
+Eritrea,2020,1.4196990466699367e-16
+Eritrea,2021,1.3858966884158905e-16
+Eritrea,2022,1.3229013843969865e-16
+Eritrea,2023,0.0
+Eritrea,2024,0.0
+Eritrea,2025,0.0
+Eswatini,2016,0.0
+Eswatini,2017,0.0
+Eswatini,2018,0.0
+Eswatini,2019,0.0
+Eswatini,2020,0.0
+Eswatini,2021,0.0
+Eswatini,2022,0.0
+Eswatini,2023,0.0
+Eswatini,2024,0.0
+Eswatini,2025,1.38658853203111e-16
+Ethiopia,2016,0.0
+Ethiopia,2017,0.0
+Ethiopia,2018,0.0
+Ethiopia,2019,0.0
+Ethiopia,2020,0.0
+Ethiopia,2021,0.0
+Ethiopia,2022,0.0
+Ethiopia,2023,0.0
+Ethiopia,2024,0.0
+Ethiopia,2025,0.0
+Gabon,2016,0.0
+Gabon,2017,0.0
+Gabon,2018,0.0
+Gabon,2019,0.0
+Gabon,2020,0.0
+Gabon,2021,0.0
+Gabon,2022,1.2484216817901856e-16
+Gabon,2023,0.0
+Gabon,2024,1.4643436707790543e-16
+Gabon,2025,1.424235006225609e-16
+Gambia,2016,0.0
+Gambia,2017,0.0
+Gambia,2018,0.0
+Gambia,2019,1.2653839329014653e-16
+Gambia,2020,2.4253192047278088e-16
+Gambia,2021,0.0
+Gambia,2022,2.2826533691555846e-16
+Gambia,2023,2.2826533691555846e-16
+Gambia,2024,0.0
+Gambia,2025,0.0
+Ghana,2016,0.0
+Ghana,2017,0.0
+Ghana,2018,1.3016388184702704e-16
+Ghana,2019,0.0
+Ghana,2020,0.0
+Ghana,2021,0.0
+Ghana,2022,1.7697341085329758e-16
+Ghana,2023,0.0
+Ghana,2024,0.0
+Ghana,2025,0.0
+Guinea,2016,0.0
+Guinea,2017,0.0
+Guinea,2018,1.2001579569787095e-16
+Guinea,2019,1.1357592373359496e-16
+Guinea,2020,0.0
+Guinea,2021,0.0
+Guinea,2022,0.0
+Guinea,2023,0.0
+Guinea,2024,1.15548706527975e-16
+Guinea,2025,2.017875662039269e-16
+Guinea-Bissau,2016,0.0
+Guinea-Bissau,2017,0.0
+Guinea-Bissau,2018,1.8189894035458566e-16
+Guinea-Bissau,2019,0.0
+Guinea-Bissau,2020,0.0
+Guinea-Bissau,2021,0.0
+Guinea-Bissau,2022,0.0
+Guinea-Bissau,2023,1.8189894035458566e-16
+Guinea-Bissau,2024,0.0
+Guinea-Bissau,2025,1.8189894035458566e-16
+Kenya,2016,0.0
+Kenya,2017,1.685651718761047e-16
+Kenya,2018,1.635333757006986e-16
+Kenya,2019,0.0
+Kenya,2020,1.5785128383313194e-16
+Kenya,2021,0.0
+Kenya,2022,1.404709765634206e-16
+Kenya,2023,0.0
+Kenya,2024,0.0
+Kenya,2025,0.0
+Lesotho,2016,0.0
+Lesotho,2017,1.2517776540530626e-16
+Lesotho,2018,0.0
+Lesotho,2019,2.503555308106125e-16
+Lesotho,2020,1.3381071474360324e-16
+Lesotho,2021,2.4253192047278088e-16
+Lesotho,2022,0.0
+Lesotho,2023,2.5870071517096624e-16
+Lesotho,2024,0.0
+Lesotho,2025,2.1404906448453722e-16
+Liberia,2016,0.0
+Liberia,2017,0.0
+Liberia,2018,1.4196990466699367e-16
+Liberia,2019,0.0
+Liberia,2020,0.0
+Liberia,2021,1.5317805503544055e-16
+Liberia,2022,1.4925041259863437e-16
+Liberia,2023,0.0
+Liberia,2024,0.0
+Liberia,2025,0.0
+Libya,2016,0.0
+Libya,2017,0.0
+Libya,2018,2.1502397105119272e-16
+Libya,2019,2.1040894089025213e-16
+Libya,2020,1.2110826718016626e-16
+Libya,2021,0.0
+Libya,2022,0.0
+Libya,2023,2.2075794361255786e-16
+Libya,2024,0.0
+Libya,2025,0.0
+Madagascar,2016,0.0
+Madagascar,2017,0.0
+Madagascar,2018,0.0
+Madagascar,2019,0.0
+Madagascar,2020,0.0
+Madagascar,2021,0.0
+Madagascar,2022,0.0
+Madagascar,2023,0.0
+Madagascar,2024,0.0
+Madagascar,2025,1.856848194269135e-16
+Malawi,2016,0.0
+Malawi,2017,1.2319081674807917e-16
+Malawi,2018,0.0
+Malawi,2019,0.0
+Malawi,2020,0.0
+Malawi,2021,1.2863571472589483e-16
+Malawi,2022,0.0
+Malawi,2023,0.0
+Malawi,2024,0.0
+Malawi,2025,1.3023637500679526e-16
+Mali,2016,0.0
+Mali,2017,0.0
+Mali,2018,0.0
+Mali,2019,0.0
+Mali,2020,2.277072309573297e-16
+Mali,2021,1.1357592373359496e-16
+Mali,2022,0.0
+Mali,2023,0.0
+Mali,2024,0.0
+Mali,2025,1.569295805425935e-16
+Mauritania,2016,0.0
+Mauritania,2017,0.0
+Mauritania,2018,2.8051884777574656e-16
+Mauritania,2019,0.0
+Mauritania,2020,1.2585440197506467e-16
+Mauritania,2021,0.0
+Mauritania,2022,0.0
+Mauritania,2023,0.0
+Mauritania,2024,0.0
+Mauritania,2025,3.6870160967022766e-16
+Mauritius,2016,0.0
+Mauritius,2017,0.0
+Mauritius,2018,1.4925041259863437e-16
+Mauritius,2019,0.0
+Mauritius,2020,1.6057285769232389e-16
+Mauritius,2021,0.0
+Mauritius,2022,0.0
+Mauritius,2023,0.0
+Mauritius,2024,0.0
+Mauritius,2025,0.0
+Morocco,2016,2.068456578823939e-16
+Morocco,2017,0.0
+Morocco,2018,0.0
+Morocco,2019,0.0
+Morocco,2020,0.0
+Morocco,2021,0.0
+Morocco,2022,0.0
+Morocco,2023,0.0
+Morocco,2024,0.0
+Morocco,2025,0.0
+Mozambique,2016,0.0
+Mozambique,2017,0.0
+Mozambique,2018,0.0
+Mozambique,2019,1.128875848018762e-16
+Mozambique,2020,0.0
+Mozambique,2021,0.0
+Mozambique,2022,0.0
+Mozambique,2023,0.0
+Mozambique,2024,1.129560430097609e-16
+Mozambique,2025,1.122242197228209e-16
+Namibia,2016,0.0
+Namibia,2017,0.0
+Namibia,2018,0.0
+Namibia,2019,2.107064648451309e-16
+Namibia,2020,1.1113634541950815e-16
+Namibia,2021,0.0
+Namibia,2022,1.1441309270460422e-16
+Namibia,2023,1.1140222184395676e-16
+Namibia,2024,0.0
+Namibia,2025,0.0
+Niger,2016,3.1463600493766165e-16
+Niger,2017,0.0
+Niger,2018,0.0
+Niger,2019,2.6916837416632326e-16
+Niger,2020,0.0
+Niger,2021,1.2722985992014733e-16
+Niger,2022,0.0
+Niger,2023,2.107064648451309e-16
+Niger,2024,0.0
+Niger,2025,0.0
+Nigeria,2016,0.0
+Nigeria,2017,1.2509369706050752e-16
+Nigeria,2018,0.0
+Nigeria,2019,0.0
+Nigeria,2020,0.0
+Nigeria,2021,0.0
+Nigeria,2022,0.0
+Nigeria,2023,0.0
+Nigeria,2024,0.0
+Nigeria,2025,0.0
+Rwanda,2016,0.0
+Rwanda,2017,0.0
+Rwanda,2018,0.0
+Rwanda,2019,0.0
+Rwanda,2020,0.0
+Rwanda,2021,0.0
+Rwanda,2022,0.0
+Rwanda,2023,1.940255363782247e-16
+Rwanda,2024,0.0
+Rwanda,2025,0.0
+Sao Tome and Principe,2016,1.3229013843969865e-16
+Sao Tome and Principe,2017,0.0
+Sao Tome and Principe,2018,0.0
+Sao Tome and Principe,2019,0.0
+Sao Tome and Principe,2020,0.0
+Sao Tome and Principe,2021,0.0
+Sao Tome and Principe,2022,0.0
+Sao Tome and Principe,2023,0.0
+Sao Tome and Principe,2024,0.0
+Sao Tome and Principe,2025,1.6814864651416258e-16
+Senegal,2016,0.0
+Senegal,2017,0.0
+Senegal,2018,0.0
+Senegal,2019,0.0
+Senegal,2020,0.0
+Senegal,2021,1.3361873380422935e-16
+Senegal,2022,2.4348302604326235e-16
+Senegal,2023,2.1311729396235206e-16
+Senegal,2024,1.14553822215926e-16
+Senegal,2025,0.0
+Seychelles,2016,0.0
+Seychelles,2017,0.0
+Seychelles,2018,0.0
+Seychelles,2019,0.0
+Seychelles,2020,0.0
+Seychelles,2021,0.0
+Seychelles,2022,0.0
+Seychelles,2023,0.0
+Seychelles,2024,0.0
+Seychelles,2025,1.7898622022806956e-16
+Sierra Leone,2016,0.0
+Sierra Leone,2017,0.0
+Sierra Leone,2018,4.311678586182771e-16
+Sierra Leone,2019,0.0
+Sierra Leone,2020,1.4551915228366853e-16
+Sierra Leone,2021,0.0
+Sierra Leone,2022,0.0
+Sierra Leone,2023,1.3858966884158905e-16
+Sierra Leone,2024,1.3858966884158905e-16
+Sierra Leone,2025,0.0
+Somalia,2016,1.6168794698185392e-16
+Somalia,2017,0.0
+Somalia,2018,0.0
+Somalia,2019,1.5731800246883082e-16
+Somalia,2020,0.0
+Somalia,2021,0.0
+Somalia,2022,0.0
+Somalia,2023,0.0
+Somalia,2024,0.0
+Somalia,2025,1.3230826256855018e-16
+South Africa,2016,0.0
+South Africa,2017,0.0
+South Africa,2018,0.0
+South Africa,2019,0.0
+South Africa,2020,0.0
+South Africa,2021,0.0
+South Africa,2022,0.0
+South Africa,2023,0.0
+South Africa,2024,0.0
+South Africa,2025,0.0
+South Sudan,2016,0.0
+South Sudan,2017,0.0
+South Sudan,2018,0.0
+South Sudan,2019,0.0
+South Sudan,2020,0.0
+South Sudan,2021,0.0
+South Sudan,2022,1.1413266845777923e-16
+South Sudan,2023,0.0
+South Sudan,2024,2.078845032623836e-16
+South Sudan,2025,2.0675483473960224e-16
+Sudan,2016,0.0
+Sudan,2017,1.1227517475774304e-16
+Sudan,2018,0.0
+Sudan,2019,1.1336854225386226e-16
+Sudan,2020,0.0
+Sudan,2021,0.0
+Sudan,2022,0.0
+Sudan,2023,0.0
+Sudan,2024,1.196303885183659e-16
+Sudan,2025,0.0
+Tanzania,2016,0.0
+Tanzania,2017,1.297106649882282e-16
+Tanzania,2018,0.0
+Tanzania,2019,0.0
+Tanzania,2020,0.0
+Tanzania,2021,0.0
+Tanzania,2022,1.9064945232660768e-16
+Tanzania,2023,0.0
+Tanzania,2024,0.0
+Tanzania,2025,1.9642554692412906e-16
+Togo,2016,0.0
+Togo,2017,0.0
+Togo,2018,0.0
+Togo,2019,0.0
+Togo,2020,0.0
+Togo,2021,0.0
+Togo,2022,1.1469489835165993e-16
+Togo,2023,2.06960572136773e-16
+Togo,2024,0.0
+Togo,2025,0.0
+Tunisia,2016,0.0
+Tunisia,2017,0.0
+Tunisia,2018,1.7892844853323314e-16
+Tunisia,2019,0.0
+Tunisia,2020,0.0
+Tunisia,2021,0.0
+Tunisia,2022,0.0
+Tunisia,2023,0.0
+Tunisia,2024,1.5547956170542212e-16
+Tunisia,2025,0.0
+Uganda,2016,0.0
+Uganda,2017,0.0
+Uganda,2018,1.1357592373359496e-16
+Uganda,2019,0.0
+Uganda,2020,0.0
+Uganda,2021,0.0
+Uganda,2022,0.0
+Uganda,2023,0.0
+Uganda,2024,0.0
+Uganda,2025,0.0
+Zambia,2016,0.0
+Zambia,2017,1.3071194029690928e-16
+Zambia,2018,0.0
+Zambia,2019,0.0
+Zambia,2020,0.0
+Zambia,2021,0.0
+Zambia,2022,2.267370845077245e-16
+Zambia,2023,0.0
+Zambia,2024,0.0
+Zambia,2025,0.0
+Zimbabwe,2016,0.0
+Zimbabwe,2017,0.0
+Zimbabwe,2018,0.0
+Zimbabwe,2019,0.0
+Zimbabwe,2020,2.1434351544660034e-16
+Zimbabwe,2021,0.0
+Zimbabwe,2022,1.7167236398442e-16
+Zimbabwe,2023,0.0
+Zimbabwe,2024,0.0
+Zimbabwe,2025,0.0

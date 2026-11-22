@@ -1,4 +1,4 @@
-"""Compact hourly shape validation + anchor-sensitivity metrics for SoftX.
+"""Compact hourly shape validation and anchor-sensitivity metrics.
 
 Evidence types
 1) Annual conservation — numerical consistency (sum of hours vs annual total).
@@ -233,7 +233,7 @@ def summarize_sensitivity(detail: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def softx_summary_table(
+def validation_summary_table(
     consistency: pd.DataFrame,
     cross: pd.DataFrame,
     sens_summary: pd.DataFrame,
@@ -330,12 +330,12 @@ def main() -> int:
             ]
         )
     )
-    summary = softx_summary_table(consistency, cross, sens_summary)
+    summary = validation_summary_table(consistency, cross, sens_summary)
 
     cross_path = OUT_DIR / "hourly_cross_anchor_validation.csv"
     sens_detail_path = OUT_DIR / "hourly_anchor_sensitivity_detail.csv"
     sens_summary_path = OUT_DIR / "hourly_anchor_sensitivity_summary.csv"
-    summary_path = OUT_DIR / "hourly_softx_validation_summary.csv"
+    summary_path = OUT_DIR / "hourly_validation_summary.csv"
 
     cross.to_csv(cross_path, index=False)
     sens_detail.to_csv(sens_detail_path, index=False)
@@ -346,7 +346,7 @@ def main() -> int:
     print(f"[OK] {sens_detail_path}")
     print(f"[OK] {sens_summary_path}")
     print(f"[OK] {summary_path}")
-    print("\nSoftX compact summary:")
+    print("\nValidation compact summary:")
     print(summary.to_string(index=False))
     print("\nCross-anchor (cross only) medians:")
     c = cross[cross["transfer_type"] == "cross_anchor"]

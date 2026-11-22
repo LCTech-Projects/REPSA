@@ -1,15 +1,15 @@
-"""Multi-criteria anchor assignment for hourly shape transfer.
+"""Multi-criteria anchor assignment for hourly shape transfer (REPSA V1).
 
 Default method (`full`) matches each country to South Africa, Nigeria, or
-Algeria using access, demand per capita, income, urbanization, and
-electricity sector shares, plus a small geographic weight. CDD/HDD enter
-matching only where load can plausibly include thermal comfort (high access
-and non-trivial per capita demand, or very high consumption). Low-access
-systems are not treated as climate-driven. Nigeria is only eligible for
-countries with access ≤ 80% and demand per capita ≤ 1000 kWh; its 2016
-profile is suppressed demand, not a peer national load shape.
+Algeria using access, demand per capita, income, urbanization, electricity
+sector shares, and continuously climate-weighted CDD/HDD. Geography is not
+used in the default score (`GEO_WEIGHT_FULL = 0`): proximity is a weak proxy
+for load shape under uneven access. Nigeria's 2016 anchor is the Mendeley
+unsuppressed (outage-adjusted) national reconstruction; all countries may be
+assigned to it under feature-distance matching.
 
-Sensitivity methods: `haversine` (legacy) and `climate` (CDD/HDD only, naive).
+Sensitivity methods: `haversine` (legacy geography-only) and `climate`
+(CDD/HDD only, naive).
 
 Run from repo root:
   python api/preprocess/pipeline/assign_anchors.py
@@ -40,18 +40,9 @@ FEATURES_CSV = PREPROCESS_ROOT / "data" / "normalized" / "matching_features.csv"
 ASSIGNMENTS_OUT = PREPROCESS_ROOT / "charts" / "validation" / "anchor_country_assignments.csv"
 SENSITIVITY_OUT = PREPROCESS_ROOT / "charts" / "validation" / "anchor_assignment_sensitivity.csv"
 
-# Nigeria 2016 shape is access-constrained / suppressed. Cap slightly above
-# Nigeria's own access (~62.5%) so similar West/Central African grids remain
-# eligible, while near-universal-access systems cannot inherit it.
-NIGERIA_MAX_ACCESS_PCT = 80.0
-NIGERIA_MAX_DEMAND_PC_KWH = 1000.0
-# CDD/HDD is cooling/heating *potential*. Use it only if the grid can actually
-# serve thermal comfort, or consumption is already high enough that AC/heat
-# is visible in the national load (e.g. Libya).
-CLIMATE_MIN_ACCESS_PCT = 80.0
-CLIMATE_MIN_DEMAND_PC_KWH = 800.0
-CLIMATE_HIGH_DEMAND_PC_KWH = 1500.0
-GEO_WEIGHT_FULL = 0.15
+# Default full assignment is feature-only. Keep the hook at 0 so sensitivity
+# experiments can still pass a non-zero geo_weight without changing V1.
+GEO_WEIGHT_FULL = 0.0
 GEO_SCALE_KM = 4000.0
 
 CLIMATE_COLS = ("cdd_annual_sum", "hdd_annual_sum")
@@ -83,29 +74,6 @@ def load_matching_features(path: Path | None = None) -> pd.DataFrame:
     return df
 
 
-def nigeria_eligible(row: pd.Series) -> bool:
-    access = row.get("access_electricity_pct")
-    demand_pc = row.get("demand_pc_kwh")
-    if pd.isna(access) or float(access) > NIGERIA_MAX_ACCESS_PCT:
-        return False
-    if pd.notna(demand_pc) and float(demand_pc) > NIGERIA_MAX_DEMAND_PC_KWH:
-        return False
-    return True
-
-
-def climate_eligible(row: pd.Series) -> bool:
-    """True when national load can reasonably include weather-sensitive demand."""
-    access = row.get("access_electricity_pct")
-    demand_pc = row.get("demand_pc_kwh")
-    access_val = float(access) if pd.notna(access) else float("nan")
-    demand_val = float(demand_pc) if pd.notna(demand_pc) else float("nan")
-    if not math.isnan(demand_val) and demand_val >= CLIMATE_HIGH_DEMAND_PC_KWH:
-        return True
-    if math.isnan(access_val) or math.isnan(demand_val):
-        return False
-    return access_val >= CLIMATE_MIN_ACCESS_PCT and demand_val >= CLIMATE_MIN_DEMAND_PC_KWH
-
-
 def _geo_distance_to_anchor(country: str, anchor: str) -> float:
     if country not in COUNTRY_CENTROIDS or anchor not in COUNTRY_CENTROIDS:
         return np.nan
@@ -131,8 +99,16 @@ def _standardize(frame: pd.DataFrame, cols: tuple[str, ...]) -> pd.DataFrame:
 def _feature_distances(
     features: pd.DataFrame,
     cols: tuple[str, ...],
-    climate_gate: bool = False,
+    continuous_climate: bool = False,
 ) -> pd.DataFrame:
+    """Feature-space distances to each anchor.
+
+    When ``continuous_climate`` is True, climate columns contribute with weight
+    ``climate_weight`` in [0, 1] derived from access / demand / GDP, while
+    socioeconomic and sector columns retain full weight.
+    """
+    from preprocess.pipeline.hourly_profile_adjust import climate_weight
+
     z = _standardize(features, cols)
     z.index = features["country"].to_numpy()
     missing = [a for a in ANCHOR_COUNTRIES if a not in z.index]
@@ -140,19 +116,39 @@ def _feature_distances(
         raise KeyError(f"Anchors missing from matching features: {missing}")
     feat_lookup = features.set_index("country")
     socio_sector = [c for c in (SOCIO_COLS + SECTOR_COLS) if c in z.columns]
+    climate_cols = [c for c in CLIMATE_COLS if c in z.columns]
     rows = []
     for country, vector in z.iterrows():
         rec = {"country": country}
-        use_climate = True
-        if climate_gate and country in feat_lookup.index:
-            use_climate = climate_eligible(feat_lookup.loc[country])
-        rec["climate_in_matching"] = bool(use_climate)
-        active = list(z.columns) if use_climate else socio_sector
-        if not active:
-            active = list(z.columns)
+        w_clim = 1.0
+        if continuous_climate and country in feat_lookup.index:
+            row = feat_lookup.loc[country]
+            w_clim = climate_weight(
+                float(row["access_electricity_pct"]) if pd.notna(row.get("access_electricity_pct")) else None,
+                float(row["demand_pc_kwh"]) if pd.notna(row.get("demand_pc_kwh")) else None,
+                float(row["gdp_pc_ppp_const"]) if pd.notna(row.get("gdp_pc_ppp_const")) else None,
+            )
+        rec["climate_weight"] = float(w_clim)
+        rec["climate_in_matching"] = bool(w_clim > 0.05)  # diagnostic only
+
         for anchor in ANCHOR_COUNTRIES:
-            delta = vector.loc[active].to_numpy(dtype=float) - z.loc[anchor, active].to_numpy(dtype=float)
-            rec[f"feat_dist_{anchor}"] = float(np.sqrt(np.nanmean(delta**2)))
+            if continuous_climate:
+                parts = []
+                if socio_sector:
+                    delta_s = vector.loc[socio_sector].to_numpy(dtype=float) - z.loc[anchor, socio_sector].to_numpy(
+                        dtype=float
+                    )
+                    parts.extend(list(delta_s**2))
+                if climate_cols and w_clim > 0:
+                    delta_c = vector.loc[climate_cols].to_numpy(dtype=float) - z.loc[anchor, climate_cols].to_numpy(
+                        dtype=float
+                    )
+                    parts.extend(list(w_clim * (delta_c**2)))
+                rec[f"feat_dist_{anchor}"] = float(np.sqrt(np.mean(parts))) if parts else float("nan")
+            else:
+                active = list(z.columns)
+                delta = vector.loc[active].to_numpy(dtype=float) - z.loc[anchor, active].to_numpy(dtype=float)
+                rec[f"feat_dist_{anchor}"] = float(np.sqrt(np.nanmean(delta**2)))
         rows.append(rec)
     return pd.DataFrame(rows)
 
@@ -161,44 +157,30 @@ def assign_anchors(
     features: pd.DataFrame | None = None,
     method: str = "full",
     geo_weight: float = GEO_WEIGHT_FULL,
-    apply_nigeria_rule: bool | None = None,
 ) -> pd.DataFrame:
-    """Return one assignment row per country.
-
-    ``apply_nigeria_rule`` defaults to True for ``full``, False otherwise.
-    """
+    """Return one assignment row per country."""
     if method not in {"haversine", "climate", "full"}:
         raise ValueError(f"Unknown method: {method}")
     features = load_matching_features() if features is None else features.copy()
-    if apply_nigeria_rule is None:
-        apply_nigeria_rule = method == "full"
 
     if method == "climate":
-        dist = _feature_distances(features, CLIMATE_COLS, climate_gate=False)
+        dist = _feature_distances(features, CLIMATE_COLS, continuous_climate=False)
         geo_weight = 0.0
     elif method == "full":
-        dist = _feature_distances(features, FULL_COLS, climate_gate=True)
+        dist = _feature_distances(features, FULL_COLS, continuous_climate=True)
     else:
         dist = pd.DataFrame(
             {
                 "country": features["country"],
                 "climate_in_matching": False,
+                "climate_weight": 0.0,
             }
         )
         geo_weight = 1.0
 
-    feat_lookup = features.set_index("country")
     rows = []
     for _, drow in dist.iterrows():
         country = str(drow["country"])
-        eligible = {
-            anchor: True
-            for anchor in ANCHOR_COUNTRIES
-        }
-        if apply_nigeria_rule and country != "Nigeria":
-            if country in feat_lookup.index and not nigeria_eligible(feat_lookup.loc[country]):
-                eligible["Nigeria"] = False
-
         scores = {}
         for anchor in ANCHOR_COUNTRIES:
             geo = _geo_distance_to_anchor(country, anchor)
@@ -212,31 +194,29 @@ def assign_anchors(
                 "score": score,
                 "geo_km": geo,
                 "feat_dist": None if method == "haversine" else feat,
-                "eligible": eligible[anchor],
             }
 
         if country in ANCHOR_COUNTRIES:
             chosen = country
             reason = "self_anchor"
         else:
-            candidates = [a for a in ANCHOR_COUNTRIES if scores[a]["eligible"]]
-            if not candidates:
-                candidates = list(ANCHOR_COUNTRIES)
-            chosen = min(candidates, key=lambda a: scores[a]["score"])
+            chosen = min(ANCHOR_COUNTRIES, key=lambda a: scores[a]["score"])
             reason = "feature_nearest"
-            if apply_nigeria_rule and not scores["Nigeria"]["eligible"]:
-                reason = "nigeria_ineligible"
 
+        feat_to_chosen = scores[chosen]["feat_dist"]
         rec = {
             "country": country,
             "assigned_anchor": chosen,
             "anchor_reference_year": ANCHOR_REFERENCE_YEARS[chosen],
             "assignment_method": method,
             "assignment_reason": reason,
-            "nigeria_eligible": bool(scores["Nigeria"]["eligible"]) if country != "Nigeria" else True,
+            "climate_weight": float(drow["climate_weight"])
+            if "climate_weight" in drow.index and pd.notna(drow["climate_weight"])
+            else (1.0 if method == "climate" else 0.0),
             "climate_in_matching": bool(drow["climate_in_matching"])
             if "climate_in_matching" in drow.index and method == "full"
             else method == "climate",
+            "feat_dist_to_assigned": feat_to_chosen,
         }
         for anchor in ANCHOR_COUNTRIES:
             key = anchor.lower().replace(" ", "_")
@@ -303,18 +283,13 @@ def main() -> int:
     print(f"Countries differing haversine vs full: {switched}")
     print(f"Wrote {args.assignments_out}")
     print(f"Wrote {args.sensitivity_out}")
-    nigeria_blocked = assigned[(assigned["assignment_reason"] == "nigeria_ineligible")]
-    if not nigeria_blocked.empty:
-        print("Nigeria-ineligible (assigned among Algeria/South Africa):")
-        for _, row in nigeria_blocked.iterrows():
-            print(f"  {row['country']} -> {row['assigned_anchor']}")
-    if "climate_in_matching" in assigned.columns:
-        climate_on = assigned[assigned["climate_in_matching"]]
-        climate_off = assigned[~assigned["climate_in_matching"]]
-        print(f"Climate used in matching: {len(climate_on)} countries")
-        for _, row in climate_on.iterrows():
-            print(f"  {row['country']} -> {row['assigned_anchor']}")
-        print(f"Climate omitted (low access / low demand): {len(climate_off)}")
+    if "climate_weight" in assigned.columns:
+        print(
+            "Climate weight: "
+            f"min={assigned['climate_weight'].min():.3f}, "
+            f"median={assigned['climate_weight'].median():.3f}, "
+            f"max={assigned['climate_weight'].max():.3f}"
+        )
     return 0
 
 

@@ -362,7 +362,7 @@ Never commit `.env` files. Rotate any keys that were exposed in chat or logs.
 
 When using REPSA in research or policy work, cite the platform and note which layer you used (yearly panel, hourly reconstruction, statistical nowcast, or scenario simulation). Methodology and data provenance are documented at `/in/methodology` and `/in/data-sources`.
 
-Acknowledge underlying data providers (World Bank, Our World in Data, Eskom, Nigeria suppressed-demand dataset, Algeria/Sonelgaz hourly consumption, and others listed in the app). Hourly profiles for non-anchor countries are reconstructed model outputs, not measured system data.
+Acknowledge underlying data providers (World Bank, Our World in Data, Eskom, Nigeria unsuppressed national demand timeseries, Algeria/Sonelgaz hourly consumption, and others listed in the app). Hourly profiles for non-anchor countries are reconstructed model outputs, not measured system data.
 
 ## License
 
