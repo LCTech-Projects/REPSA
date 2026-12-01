@@ -1,17 +1,9 @@
 /** Shared numeric display helpers for map, compare, and visualization views. */
 
+/** Population always in millions (M), including values below one million. */
 export function formatPopulation(people: number | null | undefined): string {
   if (people == null || !Number.isFinite(people) || people < 0) return "N/A";
-  if (people >= 1_000_000) {
-    const millions = people / 1_000_000;
-    return millions >= 10
-      ? `${millions.toFixed(0)}M`
-      : `${millions.toFixed(2)}M`;
-  }
-  if (people >= 1_000) {
-    return `${(people / 1_000).toFixed(1)}K`;
-  }
-  return people.toFixed(0);
+  return `${(people / 1_000_000).toFixed(2)}M`;
 }
 
 /** Compact energy totals: prefer TWh for large MWh values. */
